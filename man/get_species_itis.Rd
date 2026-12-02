@@ -22,12 +22,14 @@ data frame
 Filters the Summary data to find species stock information
 }
 \examples{
-# Get ITIS info for Atlantic Cod, (ITIS code = 1647112)
+# Get ITIS info for Atlantic Cod, (ITIS code = 164712)
 get_species_itis(stock = "Atlantic cod")
 get_species_itis(stock = "cod")
 get_species_itis(itis = 172419)
 # Get ITIS info for a specific cod stock
 get_species_itis(stock = "12805")
 get_species_itis(stock = 12805)
-
+# Get ITIS for multiple stocks or itis codes
+get_species_itis(stock = c(12805,10701))
+get_species_itis(itis = c(172419,164712))
 }
