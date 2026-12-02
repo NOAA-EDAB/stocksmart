@@ -1,3 +1,10 @@
+# stocksmart 1.1.20
+
+# Minor update
+
+* `get_species_itis` - fixes to the logic and resulting return object
+* All data frames printed as tibbles
+
 # stocksmart 1.1.19
 
 Data pull: October 24, 2026
