@@ -6,10 +6,9 @@
 #' @param itis Numeric vector. Species itis code (Default = NULL, all species)
 #' @param stock Character vector. String in which to use to search for stock
 #'
-#' @return  data frame (n x 3)
-#' \item{stock_name}{Full name of stock}
-#' \item{jurisdiction}{Management council}
-#' \item{itis}{species itis code}
+#' @return  list of two data frames
+#' \item{stock_ts}{data frame of time series data. Same format as bundled [stock_assessment_data]}
+#' \item{stock_refs}{data frame of summary stats. Same format as bundled [stock_assessment_summary]}
 #'
 #' @importFrom rlang .data
 #'

@@ -12,10 +12,9 @@ get_species_stock_data(itis = NULL, stock = NULL)
 \item{stock}{Character vector. String in which to use to search for stock}
 }
 \value{
-data frame (n x 3)
-\item{stock_name}{Full name of stock}
-\item{jurisdiction}{Management council}
-\item{itis}{species itis code}
+list of two data frames
+\item{stock_ts}{data frame of time series data. Same format as bundled \link{stock_assessment_data}}
+\item{stock_refs}{data frame of summary stats. Same format as bundled \link{stock_assessment_summary}}
 }
 \description{
 Pulls data defined by stock directly to obtain current data. For those who

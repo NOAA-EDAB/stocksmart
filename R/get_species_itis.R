@@ -14,14 +14,16 @@
 #' @importFrom rlang .data
 #'
 #' @examples
-#' # Get ITIS info for Atlantic Cod, (ITIS code = 1647112)
+#' # Get ITIS info for Atlantic Cod, (ITIS code = 164712)
 #' get_species_itis(stock = "Atlantic cod")
 #' get_species_itis(stock = "cod")
 #' get_species_itis(itis = 172419)
 #' # Get ITIS info for a specific cod stock
 #' get_species_itis(stock = "12805")
 #' get_species_itis(stock = 12805)
-#'
+#' # Get ITIS for multiple stocks or itis codes
+#' get_species_itis(stock = c(12805,10701))
+#' get_species_itis(itis = c(172419,164712))
 #' @export
 
 get_species_itis <- function(itis = NULL, stock = NULL) {
@@ -33,25 +35,51 @@ get_species_itis <- function(itis = NULL, stock = NULL) {
     )
   }
 
-  if (!is.null(itis_code)) {
+  # If itis code and numeric stock id
+  if (!is.null(itis_code) && !is.null(stock) && is.numeric(stock)) {
     res <- stocksmart::stock_assessment_summary |>
-      dplyr::filter(.data$itis == itis_code) |>
+      dplyr::filter(itis %in% itis_code, stock_id %in% stock) |>
       dplyr::distinct(
-        .data$stock_name,
-        .data$jurisdiction,
-        .data$itis,
-        .data$stock_id
+        stock_name,
+        jurisdiction,
+        itis,
+        stock_id
       )
-  } else if (!is.null(stock)) {
+    # An itis code is passed, fild all stocks
+  } else if (!is.null(itis_code) && !is.null(stock) && !is.numeric(stock)) {
     res <- stocksmart::stock_assessment_summary |>
       dplyr::filter(
-        (grepl(stock, .data$stock_name) | .data$stock_id == stock)
+        itis %in% itis_code,
+        (grepl(paste(stock, collapse = "|"), stock_name) | stock_id %in% stock)
       ) |>
       dplyr::distinct(
-        .data$stock_name,
-        .data$jurisdiction,
-        .data$itis,
-        .data$stock_id
+        stock_name,
+        jurisdiction,
+        itis,
+        stock_id
+      )
+  } else if (!is.null(itis_code) && is.null(stock)) {
+    res <- stocksmart::stock_assessment_summary |>
+      dplyr::filter(itis %in% itis_code) |>
+      dplyr::distinct(
+        stock_name,
+        jurisdiction,
+        itis,
+        stock_id
+      )
+
+    # NULL itis but either stock id or character vector
+    # This is more of a way to id an itis code
+  } else if (is.null(itis_code) && !is.null(stock)) {
+    res <- stocksmart::stock_assessment_summary |>
+      dplyr::filter(
+        (grepl(paste(stock, collapse = "|"), stock_name) | stock_id %in% stock)
+      ) |>
+      dplyr::distinct(
+        stock_name,
+        jurisdiction,
+        itis,
+        stock_id
       )
   }
 
