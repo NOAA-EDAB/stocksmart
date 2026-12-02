@@ -1,5 +1,7 @@
 # Changelog
 
+## stocksmart 1.1.20
+
 ## stocksmart 1.1.19
 
 Data pull: October 24, 2026

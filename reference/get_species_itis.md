@@ -42,7 +42,7 @@ data frame
 ## Examples
 
 ``` r
-# Get ITIS info for Atlantic Cod, (ITIS code = 1647112)
+# Get ITIS info for Atlantic Cod, (ITIS code = 164712)
 get_species_itis(stock = "Atlantic cod")
 #> # A tibble: 6 × 4
 #>   stock_name                           jurisdiction   itis stock_id
@@ -87,4 +87,24 @@ get_species_itis(stock = 12805)
 #>   stock_name                          jurisdiction   itis stock_id
 #>   <chr>                               <chr>         <dbl>    <dbl>
 #> 1 Atlantic cod - Eastern Georges Bank NEFMC        164712    12805
+# Get ITIS for multiple stocks or itis codes
+get_species_itis(stock = c(12805,10701))
+#> # A tibble: 2 × 4
+#>   stock_name                          jurisdiction    itis stock_id
+#>   <chr>                               <chr>          <dbl>    <dbl>
+#> 1 Atlantic cod - Eastern Georges Bank NEFMC         164712    12805
+#> 2 Spiny dogfish - Atlantic Coast      NEFMC / MAFMC 160617    10701
+get_species_itis(itis = c(172419,164712))
+#> # A tibble: 9 × 4
+#>   stock_name                           jurisdiction   itis stock_id
+#>   <chr>                                <chr>         <dbl>    <dbl>
+#> 1 Albacore - North Atlantic            Atlantic HMS 172419    10950
+#> 2 Atlantic cod - Eastern Georges Bank  NEFMC        164712    12805
+#> 3 Atlantic cod - Eastern Gulf of Maine NEFMC        164712    17281
+#> 4 Atlantic cod - Georges Bank          NEFMC        164712    10509
+#> 5 Atlantic cod - Gulf of Maine         NEFMC        164712    10508
+#> 6 Atlantic cod - Southern New England  NEFMC        164712    17282
+#> 7 Atlantic cod - Western Gulf of Maine NEFMC        164712    17280
+#> 8 Albacore - South Pacific             WPFMC        172419    11688
+#> 9 Albacore - North Pacific             WPFMC        172419    11682
 ```
