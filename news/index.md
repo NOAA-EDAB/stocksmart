@@ -1,5 +1,17 @@
 # Changelog
 
+## stocksmart 1.1.21
+
+Data pull: December 05, 2026
+
+#### Summaries added
+
+- Black sea bass - Mid-Atlantic Coast (167687): 2025
+
+#### Time series added
+
+- Black sea bass - Mid-Atlantic Coast (167687): 2025
+
 ## stocksmart 1.1.20
 
 ## stocksmart 1.1.19
